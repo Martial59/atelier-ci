@@ -28,6 +28,12 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test -- --ci --reporters=default --reporters=jest-junit
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rapport-tests
+          path: junit.xml
+          retention-days: 7
 
   build:
     runs-on: ubuntu-latest
@@ -40,3 +46,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: build
+          path: dist/
+          retention-days: 7
