@@ -1,4 +1,4 @@
-function total(prices, tva = 0.2) {
+function total(prices, tva = 0) {
   const ht = prices.reduce((a, b) => a + b, 0);
   return Math.round(ht * (1 + tva) * 100) / 100;
 }
